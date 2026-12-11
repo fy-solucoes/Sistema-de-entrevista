@@ -1,0 +1,68 @@
+Oi, tudo bem por aí? 👋
+
+Aqui é o {recrutador}, recrutador da {empresa}!
+
+Passando para convidar você para uma entrevista para a vaga de {vaga}. Encontramos seu cadastro e queremos apresentar todos os detalhes da oportunidade.
+
+📅 {Dia_semana}, dia {data}
+⏰ Às {hora}
+📍 {endereco}.
+
+Quando chegar, é só falar com o recrutador {recrutador} e levar seu currículo atualizado.
+
+{beneficios}
+
+Se não conseguir comparecer nesse dia, também realizamos entrevistas {dias_texto}.
+
+Esperamos você para conversar melhor sobre essa oportunidade! 😊
+
+Responda com o número:
+1 - Confirmo presença
+2 - Preciso de outra data
+3 - Quero mais informações sobre a vaga
+(Se não quiser receber mensagens, responda SAIR)
+
+Se já recebeu a mensagem, desconsidere.
+---
+Olá, {nome}! Tudo bem? 😊
+
+Sou o {recrutador}, recrutador da {empresa}. Vimos seu cadastro e queremos te convidar para uma entrevista para a vaga de {vaga}.
+
+📅 {Dia_semana}, {data}
+⏰ {hora}
+📍 {endereco}
+
+Leve seu currículo atualizado e fale com o recrutador {recrutador}.
+
+{beneficios}
+
+Não pode nesse dia? As entrevistas também acontecem {dias_texto}.
+
+Responda com o número:
+1 - Confirmo presença
+2 - Preciso de outra data
+3 - Quero mais informações sobre a vaga
+(Se não quiser receber mensagens, responda SAIR)
+
+Se já recebeu a mensagem, desconsidere.
+---
+Oi, {nome}, tudo certo? 👋
+
+{recrutador} aqui, recrutador da {empresa}. Temos uma vaga de {vaga} e gostaríamos de conhecer você pessoalmente!
+
+Entrevista:
+📅 {Dia_semana}, dia {data}, às {hora}
+📍 {endereco}
+Fale com o recrutador {recrutador} e leve o currículo atualizado.
+
+{beneficios}
+
+Também fazemos entrevistas {dias_texto}, caso essa data não dê.
+
+Responda com o número:
+1 - Confirmo presença
+2 - Preciso de outra data
+3 - Quero mais informações sobre a vaga
+(Se não quiser receber mensagens, responda SAIR)
+
+Se já recebeu a mensagem, desconsidere.
