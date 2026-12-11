@@ -1,0 +1,37 @@
+# Ambiente Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Dados locais capturados pelo programa
+candidatos/
+perfil_whatsapp/
+relatorios/
+textos/fotos/
+config_entrevista.json
+*.xlsx
+*.xls
+*.csv
+!MODELO_ENVIOS.xlsx
+
+# Builds e executáveis gerados
+build/
+dist/
+exes_antigos/
+*.exe
+
+# Arquivos temporários e de sistema
+*.log
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
+
+# Configurações locais de editores
+.vscode/
+.idea/

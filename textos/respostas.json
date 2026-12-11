@@ -1,0 +1,12 @@
+{
+  "confirmado": "Perfeito, {nome}! Sua presença está confirmada ✅\n\n📅 {Dia_semana}, dia {data}\n⏰ Às {hora}\n📍 {endereco}\n\nProcure por {recrutador} quando chegar e leve seu currículo atualizado. Até lá! 😊",
+  "reagendar": "Sem problema, {nome}! A próxima entrevista é na {dia_semana}, dia {data}, às {hora}, no mesmo endereço: {endereco}.\n\nResponda 1 para confirmar nessa data. Se também não puder, nossa equipe fala com você.",
+  "reagendar_de_novo": "Anotado, {nome}. Nossa equipe vai entrar em contato para combinar outra data.",
+  "sem_interesse": "Tudo bem, {nome}. Não enviaremos mais mensagens. Boa sorte! 🍀",
+  "endereco": "📍 A entrevista é na {endereco}.\n📅 {Dia_semana}, dia {data}, às {hora}.\nProcure por {recrutador} quando chegar.",
+  "horario": "📅 A entrevista é na {dia_semana}, dia {data}, às {hora}.\n📍 {endereco}",
+  "documentos": "É só levar seu currículo atualizado e procurar por {recrutador} quando chegar. 😉",
+  "agradecimento": "Por nada, {nome}! Te esperamos na {dia_semana}, {data}, às {hora}. 😊",
+  "nao_entendi": "Desculpe, não entendi. Responda com o número:\n1 - Confirmo presença\n2 - Preciso de outra data\n3 - Quero mais informações sobre a vaga\n4 - Falar com uma pessoa\n(Se não quiser receber mensagens, responda SAIR)",
+  "atendente": "Vou passar sua mensagem para alguém da nossa equipe, que vai te responder em breve. 🙂"
+}
