@@ -196,3 +196,5 @@ log de `App.log_recente` passado por `mascarar`). Só leitura. Nada vai para a i
 | `whatsapp_web.py` | `estado()` não bloqueia (lock com timeout → 'ocupado'); `_lancar()` mata Chrome órfão do mesmo perfil; `recarregar()` |
 | `main.py` | Bandeja (pystray), faixa de avisos, `--minimizado`, instância única (porta 127.0.0.1:47613), aba Configurações com rolagem e bloco Automação |
 | `instalar.ps1` / `INSTALAR.bat` | Instala em `%LOCALAPPDATA%\FY Entrevista`, atalhos, início com Windows; reinstalar = atualizar mantendo dados. `-SoCopiar -Destino X` para testar |
+
+28. **Rascunho ao sair da conversa:** `_nao_deixar_rascunho` (whatsapp_web.py) apaga texto nosso que não saiu, mesmo que seja só um pedaço. Se ainda sobrar texto, o número vai para `wa.rascunhos_deixados` e o motor resolve na hora (`_resolver_um_rascunho`), sem esperar a varredura de 3 min.

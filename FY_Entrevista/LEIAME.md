@@ -319,8 +319,9 @@ Tudo o que você coloca aqui **entra direto na fila** — não tem prévia nem b
 ### ☁ Dashboard do RH na nuvem (Eduardo, de qualquer lugar)
 - Site com login (Vercel + Supabase) com gráficos, filtros, **Veio/Faltou**, **Tela cheia** para o 2º monitor e
   **Relatório** (PDF, Excel ou texto para WhatsApp).
-- **Configurações → ☁ Nuvem**: marque, cole o **endereço** e a **chave publishable** do Supabase, clique em
-  **Gerar senha** (copia sozinho), rode `02-senha-e-acesso.sql` no Supabase com essa senha, **Salvar** e **Testar**.
+- O app **já vem conectado** ao dashboard (https://fy-entrevista-rh.vercel.app): não precisa configurar nada.
+  Para conferir: **Configurações → ☁ Nuvem** mostra "✓ Nuvem atualizada às HH:MM" e o botão **Testar**.
+  Dá para desligar ali (desmarque e salve).
 - A cada 5 min o app manda **só o que mudou**: primeiro nome, 4 últimos números do telefone, origem, situação, datas,
   aparelho e quedas. **Nunca** o telefone inteiro, as conversas nem o login do WhatsApp.
 - PC desligado ou sem internet: o dashboard mostra os dados até a última vez que o PC mandou e avisa. Quando o PC

@@ -846,6 +846,19 @@ class Atendimento(threading.Thread):
         self._responder_vencidos(wa, vigiados)
         self._detectar(wa, vigiados)
         self._responder_vencidos(wa, vigiados)
+        # rascunho que ficou ao sair de uma conversa: resolve já
+        deixados = getattr(wa, "rascunhos_deixados", None)
+        while deixados:
+            tel = deixados.pop()
+            if self.parar.is_set() or em_modo_manual():
+                break
+            try:
+                if self._resolver_um_rascunho(wa, tel, vigiados):
+                    self.rascunhos_resolvidos += 1
+            except Exception as e:  # noqa: BLE001
+                msg = _msg_erro(e)
+                if not _erro_de_pagina(msg):
+                    self.log(f"📝 [{wa.nome}] {telefone.bonito(tel)}: rascunho não resolvido ({msg}), tento depois")
         # rascunhos esquecidos na lista (convite/resposta que não saiu): resolve a cada 3 min
         if time.time() - self._ultimo_rascunho.get(wa.nome, 0) >= 180:
             self._ultimo_rascunho[wa.nome] = time.time()

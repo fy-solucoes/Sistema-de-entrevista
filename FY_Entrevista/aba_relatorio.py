@@ -6,7 +6,7 @@ from tkinter import ttk
 
 import tema
 
-PERIODOS = ["Tudo", "Hoje", "Últimos 7 dias", "Últimos 30 dias", "Este mês"]
+PERIODOS = ["Tudo", "Hoje", "Ontem", "Últimos 7 dias", "Últimos 30 dias", "Este mês"]
 PRINCIPAIS = ["InfoJobs", "Indeed", "Planilha", "Indicação"]
 # status que mostram que o convite chegou (mesmo que depois mudou para confirmado, atender...)
 RECEBEU = {"ENVIADO", "CONFIRMADO", "REAGENDAR", "ATENDER", "ATENDIDO", "SEM_INTERESSE"}
@@ -49,6 +49,8 @@ def no_periodo(d: dict, periodo: str, hoje=None) -> bool:
     hoje = hoje or datetime.now().date()
     if periodo == "Hoje":
         return quando == hoje
+    if periodo == "Ontem":
+        return quando == hoje - timedelta(days=1)
     if periodo == "Últimos 7 dias":
         return quando > hoje - timedelta(days=7)
     if periodo == "Últimos 30 dias":

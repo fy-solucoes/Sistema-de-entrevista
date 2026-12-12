@@ -136,6 +136,7 @@ class WhatsApp:
         self.driver = None
         self.lock = threading.RLock()
         self._aberta_por = ""      # número da conversa aberta pelo link (vale mesmo se o topo mostrar um NOME)
+        self.rascunhos_deixados: set[str] = set()  # números onde sobrou texto na caixa ao sair
         self._colado = ""          # último texto que NÓS colamos (para nunca deixar como rascunho)
         self._imagens_ok: set = set()  # (tel, imagem) já enviadas nesta sessão: não repete
 
@@ -333,12 +334,22 @@ class WhatsApp:
     def _nao_deixar_rascunho(self):
         """Antes de sair de uma conversa: se o que está na caixa é texto que NÓS colamos e não saiu, apaga.
         (O WhatsApp guarda como rascunho o que fica escrito quando se troca de conversa.)"""
-        if not self._colado:
-            return
         try:
-            na_caixa = self._assinatura_texto(self._texto_caixa())
-            if na_caixa and na_caixa == self._assinatura_texto(self._colado):
+            texto = self._texto_caixa()
+        except Exception:  # noqa: BLE001
+            texto = ""
+        na_caixa = self._assinatura_texto(texto)
+        colado = self._assinatura_texto(self._colado)
+        try:
+            if na_caixa and colado and (na_caixa in colado or colado in na_caixa):
+                # texto nosso (inteiro ou pedaço) que não saiu: apaga; o bot manda de novo certinho
                 self._limpar_caixa()
+                if self._texto_caixa().strip():
+                    self._limpar_caixa()
+                na_caixa = self._assinatura_texto(self._texto_caixa())
+            if na_caixa and self._aberta_por:
+                # sobrou texto na caixa: avisa o motor para resolver esse rascunho já, sem esperar a volta
+                self.rascunhos_deixados.add(self._aberta_por)
         except Exception:  # noqa: BLE001
             pass
         self._colado = ""

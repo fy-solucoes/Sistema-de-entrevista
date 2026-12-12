@@ -183,5 +183,34 @@ class TestBackup(unittest.TestCase):
         self.assertIn("nuvem_segredo", dados)  # sem ele os ids mudariam ao restaurar
 
 
+
+class TestPeriodoOntem(unittest.TestCase):
+    def test_ontem_na_aba_relatorio(self):
+        from datetime import date
+        import aba_relatorio as ar
+        hoje = date(2026, 12, 11)
+        self.assertTrue(ar.no_periodo({"ENVIADO_EM": "10/12/2026 09:00"}, "Ontem", hoje))
+        self.assertFalse(ar.no_periodo({"ENVIADO_EM": "11/12/2026 09:00"}, "Ontem", hoje))
+        self.assertFalse(ar.no_periodo({"ENVIADO_EM": "09/12/2026 09:00"}, "Ontem", hoje))
+
+
+class TestNuvemEmbutida(unittest.TestCase):
+    def test_app_sai_conectado_e_respeita_desligar(self):
+        config.ARQUIVO.unlink(missing_ok=True)
+        c = config.carregar()
+        self.assertTrue(c["nuvem_ativo"])
+        self.assertTrue(c["nuvem_url"].startswith("https://"))
+        self.assertTrue(c["nuvem_chave"] and c["nuvem_senha"])
+        c["nuvem_ativo"] = False
+        config.salvar(c)
+        self.assertFalse(config.carregar()["nuvem_ativo"])  # desligou na tela: fica desligado
+
+    def test_backup_restaurado_recupera_chave(self):
+        config.ARQUIVO.write_text(json.dumps({"nuvem_url": "https://x.supabase.co", "_nuvem_embutida": True}),
+                                  encoding="utf-8")
+        c = config.carregar()
+        self.assertEqual(c["nuvem_chave"], config.NUVEM_EMBUTIDA["nuvem_chave"])
+
+
 if __name__ == "__main__":
     unittest.main()

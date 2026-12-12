@@ -74,6 +74,15 @@ PADRAO = {
 }
 
 
+# Nuvem do dashboard do RH (projeto Supabase fy-entrevista-rh): o app já sai conectado.
+# A chave publishable é pública por natureza; a senha só deixa MANDAR dados (ler exige o login do RH).
+NUVEM_EMBUTIDA = {
+    "nuvem_url": "https://qnvernpnlllubwrebcir.supabase.co",
+    "nuvem_chave": "sb_publishable_ALNbw4EhIt7F5jPilyjVEA__9iGYYf6",
+    "nuvem_senha": "6M40hPlxJXczBG9GappLS_ZzCewTEdGD",
+}
+
+
 def carregar() -> dict:
     cfg = dict(PADRAO)
     if ARQUIVO.exists():
@@ -81,6 +90,13 @@ def carregar() -> dict:
             cfg.update(json.loads(ARQUIVO.read_text(encoding="utf-8")))
         except (json.JSONDecodeError, OSError):
             pass
+    # nuvem: o que estiver vazio vem do programa (também depois de restaurar backup, que não leva chave/senha)
+    for k, v in NUVEM_EMBUTIDA.items():
+        if not cfg.get(k):
+            cfg[k] = v
+    if not cfg.get("_nuvem_embutida"):
+        cfg["nuvem_ativo"] = True  # liga uma vez; depois vale o que estiver na tela
+        cfg["_nuvem_embutida"] = True
     if not cfg.get("_bot_rapido"):
         # versões antigas vinham com 3 a 5 min: candidato desistia esperando. Passa uma vez para o novo padrão.
         if int(cfg.get("bot_espera_min", 0)) >= 180:
