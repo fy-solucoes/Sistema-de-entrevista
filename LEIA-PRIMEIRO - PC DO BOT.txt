@@ -1,0 +1,28 @@
+FY ENTREVISTA - ATUALIZAR NO PC DO BOT
+======================================
+
+1) Copie este zip para o PC do bot (pendrive, e-mail, Drive...).
+
+2) Clique com o botão direito no zip > "Extrair tudo..." > Extrair.
+   (não rode de dentro do zip sem extrair)
+
+3) Entre na pasta FY_Entrevista que apareceu e dê dois cliques em INSTALAR.bat.
+   - Se o Windows mostrar "O Windows protegeu o computador":
+     clique em "Mais informações" > "Executar assim mesmo".
+   - Ele fecha o FY Entrevista sozinho se estiver aberto.
+   - Pergunta "Abrir sozinho quando o computador ligar? (S/N)": aperte ENTER (Sim).
+   - A planilha, as configurações, os textos e o login do WhatsApp CONTINUAM.
+
+4) Abra o FY Entrevista pelo atalho da Área de Trabalho.
+
+5) Confira a nuvem: aba Configurações > bloco "NUVEM".
+   Em até 1 minuto aparece "Nuvem atualizada às HH:MM".
+   Se aparecer erro, clique em "Testar" e tire uma foto da mensagem.
+
+6) Deixe o programa aberto (pode minimizar: ele fica perto do relógio).
+   Em até 5 minutos os dados aparecem em https://fy-entrevista-rh.vercel.app
+
+PRONTO. Daqui pra frente ele manda os dados sozinho a cada 5 minutos,
+sempre que o PC estiver ligado com o programa aberto.
+
+Não mande este zip para outras pessoas (tem a senha de envio da nuvem).

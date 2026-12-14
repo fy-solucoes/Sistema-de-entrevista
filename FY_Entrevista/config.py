@@ -77,8 +77,8 @@ PADRAO = {
 # Nuvem do dashboard do RH (projeto Supabase fy-entrevista-rh): o app já sai conectado.
 # A chave publishable é pública por natureza; a senha só deixa MANDAR dados (ler exige o login do RH).
 NUVEM_EMBUTIDA = {
-    "nuvem_url": "https://qnvernpnlllubwrebcir.supabase.co",
-    "nuvem_chave": "sb_publishable_ALNbw4EhIt7F5jPilyjVEA__9iGYYf6",
+    "nuvem_url": "https://navbtfbnpsthggjlpsan.supabase.co",
+    "nuvem_chave": "sb_publishable_UI5zHgTKhH9yXx1MiPDeCw_ugvWn-23",
     "nuvem_senha": "6M40hPlxJXczBG9GappLS_ZzCewTEdGD",
 }
 
@@ -91,6 +91,9 @@ def carregar() -> dict:
         except (json.JSONDecodeError, OSError):
             pass
     # nuvem: o que estiver vazio vem do programa (também depois de restaurar backup, que não leva chave/senha)
+    if cfg.get("nuvem_url", "").rstrip("/") == "https://qnvernpnlllubwrebcir.supabase.co":
+        # projeto antigo, que nunca recebeu as tabelas: troca pelo novo
+        cfg["nuvem_url"] = cfg["nuvem_chave"] = ""
     for k, v in NUVEM_EMBUTIDA.items():
         if not cfg.get(k):
             cfg[k] = v

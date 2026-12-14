@@ -196,6 +196,19 @@ class TestPeriodoUltimoDia(unittest.TestCase):
         self.assertIsNone(ar.ultimo_dia([], hoje))
 
 
+class TestProjetoAntigo(unittest.TestCase):
+    def test_troca_projeto_antigo_pelo_novo(self):
+        import json
+        with open(config.ARQUIVO, "w", encoding="utf-8") as f:
+            json.dump({"nuvem_url": "https://qnvernpnlllubwrebcir.supabase.co",
+                       "nuvem_chave": "sb_publishable_ALNbw4EhIt7F5jPilyjVEA__9iGYYf6",
+                       "nuvem_ativo": False, "_nuvem_embutida": True}, f)
+        cfg = config.carregar()
+        self.assertEqual(cfg["nuvem_url"], config.NUVEM_EMBUTIDA["nuvem_url"])
+        self.assertEqual(cfg["nuvem_chave"], config.NUVEM_EMBUTIDA["nuvem_chave"])
+        self.assertFalse(cfg["nuvem_ativo"])  # respeita quem desligou
+
+
 class TestNuvemEmbutida(unittest.TestCase):
     def test_app_sai_conectado_e_respeita_desligar(self):
         config.ARQUIVO.unlink(missing_ok=True)
