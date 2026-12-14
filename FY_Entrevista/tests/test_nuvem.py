@@ -184,14 +184,16 @@ class TestBackup(unittest.TestCase):
 
 
 
-class TestPeriodoOntem(unittest.TestCase):
-    def test_ontem_na_aba_relatorio(self):
+class TestPeriodoUltimoDia(unittest.TestCase):
+    def test_ultimo_dia_pula_fim_de_semana(self):
         from datetime import date
         import aba_relatorio as ar
-        hoje = date(2026, 12, 11)
-        self.assertTrue(ar.no_periodo({"ENVIADO_EM": "10/12/2026 09:00"}, "Ontem", hoje))
-        self.assertFalse(ar.no_periodo({"ENVIADO_EM": "11/12/2026 09:00"}, "Ontem", hoje))
-        self.assertFalse(ar.no_periodo({"ENVIADO_EM": "09/12/2026 09:00"}, "Ontem", hoje))
+        hoje = date(2026, 12, 14)  # segunda
+        linhas = [{"TELEFONE": "81987654321", "ORIGEM": "InfoJobs", "STATUS": "ENVIADO", "ENVIADO_EM": e}
+                  for e in ("11/12/2026 09:00", "12/12/2026 10:00", "12/12/2026 11:00", "14/12/2026 08:00")]
+        self.assertEqual(ar.ultimo_dia(linhas, hoje), date(2026, 12, 12))  # sábado, não domingo nem hoje
+        self.assertEqual(ar.contar(linhas, "Último dia", hoje)["InfoJobs"]["total"], 2)
+        self.assertIsNone(ar.ultimo_dia([], hoje))
 
 
 class TestNuvemEmbutida(unittest.TestCase):

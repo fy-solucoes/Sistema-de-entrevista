@@ -6,7 +6,7 @@ from tkinter import ttk
 
 import tema
 
-PERIODOS = ["Tudo", "Hoje", "Ontem", "Últimos 7 dias", "Últimos 30 dias", "Este mês"]
+PERIODOS = ["Tudo", "Hoje", "Último dia", "Últimos 7 dias", "Últimos 30 dias", "Este mês"]
 PRINCIPAIS = ["InfoJobs", "Indeed", "Planilha", "Indicação"]
 # status que mostram que o convite chegou (mesmo que depois mudou para confirmado, atender...)
 RECEBEU = {"ENVIADO", "CONFIRMADO", "REAGENDAR", "ATENDER", "ATENDIDO", "SEM_INTERESSE"}
@@ -39,7 +39,14 @@ def _data(txt: str):
         return None
 
 
-def no_periodo(d: dict, periodo: str, hoje=None) -> bool:
+def ultimo_dia(linhas: list[dict], hoje=None):
+    """Último dia ANTES de hoje em que saiu convite (pula domingo, feriado e dia com o PC desligado)."""
+    hoje = hoje or datetime.now().date()
+    dias = [q for q in (_data(d.get("ENVIADO_EM", "")) for d in linhas) if q and q < hoje]
+    return max(dias) if dias else None
+
+
+def no_periodo(d: dict, periodo: str, hoje=None, ultimo=None) -> bool:
     """Tudo: todas as linhas. Outros períodos: pela data do convite (quem ainda está na fila não tem data)."""
     if periodo == "Tudo":
         return True
@@ -49,8 +56,8 @@ def no_periodo(d: dict, periodo: str, hoje=None) -> bool:
     hoje = hoje or datetime.now().date()
     if periodo == "Hoje":
         return quando == hoje
-    if periodo == "Ontem":
-        return quando == hoje - timedelta(days=1)
+    if periodo == "Último dia":
+        return quando == ultimo
     if periodo == "Últimos 7 dias":
         return quando > hoje - timedelta(days=7)
     if periodo == "Últimos 30 dias":
@@ -63,8 +70,9 @@ def no_periodo(d: dict, periodo: str, hoje=None) -> bool:
 def contar(linhas: list[dict], periodo: str = "Tudo", hoje=None) -> dict[str, dict]:
     """{origem: {total, fila, enviados, confirmados, ...}} — InfoJobs, Indeed e Planilha sempre aparecem."""
     res = {o: _zero() for o in PRINCIPAIS}
+    ultimo = ultimo_dia(linhas, hoje) if periodo == "Último dia" else None
     for d in linhas:
-        if not d.get("TELEFONE") or not no_periodo(d, periodo, hoje):
+        if not d.get("TELEFONE") or not no_periodo(d, periodo, hoje, ultimo):
             continue
         c = res.setdefault(nome_origem(d.get("ORIGEM", "")), _zero())
         st = (d.get("STATUS") or "").upper()

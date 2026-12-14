@@ -1,0 +1,47 @@
+FY ENTREVISTA - LIGAR O DASHBOARD DO RH  (faça na ordem)
+=========================================================
+
+PARTE 1 - SUPABASE (no navegador, uma vez só)
+---------------------------------------------
+Entre em supabase.com no projeto cujo endereço é
+   https://qnvernpnlllubwrebcir.supabase.co
+(confira em Project Settings > API > Project URL)
+
+1) SQL Editor > New query
+   Abra a pasta SUPABASE, abra 1-RODAR-PRIMEIRO.sql no Bloco de Notas,
+   Ctrl+A, Ctrl+C, cole no editor e clique em RUN.
+   No fim tem que aparecer uma lista com 6 tabelas que começam com ent_.
+
+2) Authentication > Sign In / Providers
+   DESLIGUE "Allow new users to sign up" e salve.
+
+3) Authentication > URL Configuration
+   Site URL = https://fy-entrevista-rh.vercel.app   e salve.
+
+4) Authentication > Users > Add user > Create new user
+   E-mail e senha do Eduardo, marque "Auto Confirm User".
+
+5) SQL Editor > New query
+   Abra 2-LIBERAR-EDUARDO.sql, troque EMAIL_DO_EDUARDO@EXEMPLO.COM
+   pelo e-mail que você usou no passo 4, cole e clique em RUN.
+   Tem que aparecer uma linha com "Eduardo" e o e-mail.
+
+6) Project Settings > API Keys
+   A chave "secret" (sb_secret_...) foi mandada no chat: apague e gere outra.
+   O app e o site NÃO usam essa chave, não quebra nada.
+
+PARTE 2 - PC DO BOT
+-------------------
+7) Feche o FY Entrevista se estiver aberto.
+8) Entre na pasta FY_Entrevista e dê dois cliques em INSTALAR.bat.
+   Ele atualiza o programa e mantém a planilha, o WhatsApp e as configurações.
+9) Abra o FY Entrevista e deixe aberto. Ele já vem conectado.
+   Para conferir: Configurações > Nuvem mostra "Nuvem atualizada às HH:MM".
+
+PARTE 3 - CONFERIR
+------------------
+10) Em até 5 minutos, entre em https://fy-entrevista-rh.vercel.app
+    com o e-mail e a senha do Eduardo. Os dados aparecem.
+
+ATENÇÃO: o arquivo 1-RODAR-PRIMEIRO.sql e o programa têm a senha de envio
+da nuvem. Não mande esses arquivos para outras pessoas.

@@ -198,3 +198,4 @@ log de `App.log_recente` passado por `mascarar`). Só leitura. Nada vai para a i
 | `instalar.ps1` / `INSTALAR.bat` | Instala em `%LOCALAPPDATA%\FY Entrevista`, atalhos, início com Windows; reinstalar = atualizar mantendo dados. `-SoCopiar -Destino X` para testar |
 
 28. **Rascunho ao sair da conversa:** `_nao_deixar_rascunho` (whatsapp_web.py) apaga texto nosso que não saiu, mesmo que seja só um pedaço. Se ainda sobrar texto, o número vai para `wa.rascunhos_deixados` e o motor resolve na hora (`_resolver_um_rascunho`), sem esperar a varredura de 3 min.
+29. **Convite preso em rascunho:** o Enviar procura o botão pelo aria-label "Enviar/Send" (exato ou contido, sem áudio) ou pelo ícone `data-icon*=send`; se não achar, Enter na caixa. A caixa é lida por innerText. Em qualquer falha a caixa é apagada à força (`_limpar_caixa(forcar=True)`), e antes de trocar de conversa também.

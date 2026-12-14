@@ -1330,10 +1330,21 @@ class TestContatoComNome(unittest.TestCase):
         wa = w.WhatsApp("Aparelho 1", log=lambda m: None)
         caixa = {"t": "Oi, tudo bem? convite"}
         wa._texto_caixa = lambda: caixa["t"]
-        wa._limpar_caixa = lambda: caixa.update(t="")
+        forcados = []
+        wa._limpar_caixa = lambda forcar=False: (forcados.append(forcar), caixa.update(t=""))
         wa._colado = "Oi, tudo bem? convite"
         wa._nao_deixar_rascunho()
         self.assertEqual(caixa["t"], "")
+        # só um pedaço do convite ficou: apaga também
+        caixa["t"] = "Oi, tudo bem?"
+        wa._colado = "Oi, tudo bem? convite"
+        wa._nao_deixar_rascunho()
+        self.assertEqual(caixa["t"], "")
+        # a leitura da caixa veio vazia mas colamos texto: apaga à força
+        forcados.clear()
+        wa._colado = "Oi, tudo bem? convite"
+        wa._nao_deixar_rascunho()
+        self.assertEqual(forcados, [True])
         caixa["t"] = "texto que outra pessoa escreveu"
         wa._colado = "Oi, tudo bem? convite"
         wa._nao_deixar_rascunho()

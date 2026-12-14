@@ -18,7 +18,7 @@ SEL = {
     "logado": "#pane-side",
     "logado_qualquer": "#pane-side, #side, #main, footer div[contenteditable='true']",
     "qr": "canvas[aria-label], div[data-ref] canvas",
-    "caixa_texto": "footer div[contenteditable='true']",
+    "caixa_texto": "#main footer div[contenteditable='true'], footer div[contenteditable='true'], #main div[contenteditable='true'][role='textbox']",
     "dialogo": "div[role='dialog'], div[data-animate-modal-popup='true']",
     "lista_conversas": "#pane-side div[role='listitem'], #pane-side div[role='row']",
     "nao_lida": "span[aria-label*='não lida'], span[aria-label*='nao lida'], span[aria-label*='unread']",
@@ -307,21 +307,35 @@ class WhatsApp:
 
     def _texto_caixa(self) -> str:
         try:
-            return self._caixa().text or ""
+            el = self._caixa()
         except Exception:  # noqa: BLE001
             return ""
+        try:
+            t = self.driver.execute_script("return arguments[0].innerText || arguments[0].textContent || ''", el) or ""
+        except Exception:  # noqa: BLE001
+            t = ""
+        if not t.strip():
+            try:
+                t = el.text or ""
+            except Exception:  # noqa: BLE001
+                t = ""
+        return t.replace("\u200b", "").replace("\ufeff", "")
 
-    def _limpar_caixa(self):
-        """Apaga o que estiver escrito (nunca deixa rascunho para trás)."""
+    def _limpar_caixa(self, forcar: bool = False):
+        """Apaga o que estiver escrito (nunca deixa rascunho para trás).
+        forcar=True apaga mesmo se a leitura da caixa vier vazia (leitura pode falhar)."""
         from selenium.webdriver.common.keys import Keys
-        for _ in range(3):
-            if not self._texto_caixa().strip():
+        for i in range(4):
+            if not self._texto_caixa().strip() and not (forcar and i == 0):
                 return
             try:
                 caixa = self._caixa()
                 caixa.click()
                 caixa.send_keys(Keys.CONTROL, "a")
-                caixa.send_keys(Keys.DELETE)
+                caixa.send_keys(Keys.BACKSPACE)
+                if self._texto_caixa().strip():
+                    caixa.send_keys(Keys.CONTROL, "a")
+                    caixa.send_keys(Keys.DELETE)
             except Exception:  # noqa: BLE001
                 try:
                     self.driver.execute_script(
@@ -341,9 +355,9 @@ class WhatsApp:
         na_caixa = self._assinatura_texto(texto)
         colado = self._assinatura_texto(self._colado)
         try:
-            if na_caixa and colado and (na_caixa in colado or colado in na_caixa):
-                # texto nosso (inteiro ou pedaço) que não saiu: apaga; o bot manda de novo certinho
-                self._limpar_caixa()
+            if colado and (not na_caixa or na_caixa in colado or colado in na_caixa):
+                # colamos texto aqui e ele não saiu (ou a leitura falhou): apaga sempre antes de sair
+                self._limpar_caixa(forcar=True)
                 if self._texto_caixa().strip():
                     self._limpar_caixa()
                 na_caixa = self._assinatura_texto(self._texto_caixa())
@@ -404,14 +418,26 @@ class WhatsApp:
         ok = self.driver.execute_script(r"""
             const f = document.querySelector('footer');
             if (!f) return false;
-            const b = [...f.querySelectorAll('button, [role=button]')]
-                .find(x => /^(enviar|send)$/i.test((x.getAttribute('aria-label') || '').trim()));
+            const bs = [...f.querySelectorAll('button, [role=button]')];
+            let b = bs.find(x => /^(enviar|send)$/i.test((x.getAttribute('aria-label') || '').trim()));
+            if (!b) b = bs.find(x => /(enviar|send)/i.test(x.getAttribute('aria-label') || '')
+                                     && !/(áudio|audio|voz|voice|gravar|record)/i.test(x.getAttribute('aria-label') || ''));
+            if (!b) {
+                const ic = f.querySelector('[data-icon="send"], [data-icon="wds-ic-send-filled"], [data-icon*="send"]');
+                if (ic) b = ic.closest('button, [role=button]') || ic;
+            }
             if (!b) return false;
             b.click();
             return true;
         """)
         if not ok:
-            self._caixa().send_keys(Keys.ENTER)
+            try:
+                caixa = self._caixa()
+                caixa.click()
+                caixa.send_keys(Keys.ENTER)
+            except Exception:  # noqa: BLE001
+                from selenium.webdriver.common.action_chains import ActionChains
+                ActionChains(self.driver).send_keys(Keys.ENTER).perform()
 
     def _colar_e_enviar(self, texto: str):
         """Cola o texto, confere que entrou inteiro, clica Enviar e confirma que a mensagem saiu.
@@ -444,10 +470,10 @@ class WhatsApp:
             # 3) a mensagem nova apareceu na conversa e saiu do reloginho
             self._esperar_envio(chave_antes)
         except ErroWhatsApp:
-            self._limpar_caixa()
+            self._limpar_caixa(forcar=True)
             raise
         except Exception as e:  # noqa: BLE001 - página mudou no meio
-            self._limpar_caixa()
+            self._limpar_caixa(forcar=True)
             raise ErroWhatsApp(f"Falha ao enviar: {str(e).splitlines()[0][:120] if str(e) else type(e).__name__}") from e
 
     # ---------- imagem ----------
